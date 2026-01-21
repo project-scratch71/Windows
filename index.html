@@ -47,5 +47,106 @@ body {
     background: white;
     border: 1px solid #999;
     padding: 4px;
-    margin-bottom: 6px
-  
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+/* Панель задач */
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    height: 35px;
+    width: 100%;
+    background: #245edb;
+}
+
+.start {
+    width: 90px;
+    height: 30px;
+    margin: 2px;
+    background: #3cb371;
+    color: white;
+    font-weight: bold;
+    border: 1px solid #000;
+}
+</style>
+
+<script>
+var fs = {
+    "C:": {
+        "Windows": {
+            "system.txt": "System Windows XP\nVersion 5.1"
+        },
+        "Users": {
+            "admin.txt": "Admin user"
+        },
+        "Program Files": {
+            "app.txt": "Fake EXE program"
+        }
+    }
+};
+
+var current = ["C:"];
+
+function render() {
+    var out = document.getElementById("files");
+    var path = document.getElementById("path");
+    out.innerHTML = "";
+    path.innerHTML = current.join("\\");
+
+    var ref = fs;
+    for (var i = 0; i < current.length; i++) {
+        ref = ref[current[i]];
+    }
+
+    if (current.length > 1) {
+        out.innerHTML += "<div class='item' onclick='back()'>⬅ Назад</div>";
+    }
+
+    for (var k in ref) {
+        if (typeof ref[k] === "object") {
+            out.innerHTML += "<div class='item' onclick=\"openFolder('" + k + "')\">📁 " + k + "</div>";
+        } else {
+            out.innerHTML += "<div class='item' onclick=\"openFile('" + k + "')\">📄 " + k + "</div>";
+        }
+    }
+}
+
+function openFolder(name) {
+    current.push(name);
+    render();
+}
+
+function back() {
+    current.pop();
+    render();
+}
+
+function openFile(name) {
+    var ref = fs;
+    for (var i = 0; i < current.length; i++) {
+        ref = ref[current[i]];
+    }
+    alert(ref[name]);
+}
+
+window.onload = render;
+</script>
+</head>
+
+<body>
+
+<div class="window">
+    <div class="titlebar">Проводник — Диск C:</div>
+    <div class="content">
+        <div id="path" class="path"></div>
+        <div id="files"></div>
+    </div>
+</div>
+
+<div class="taskbar">
+    <button class="start">Пуск</button>
+</div>
+
+</body>
+</html>
