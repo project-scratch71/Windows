@@ -2,16 +2,57 @@
 <html>
 <head>
 <meta charset="windows-1251">
-<title>Windows XP — Диск C:</title>
+<title>Windows XP Boot</title>
 
 <style>
 body {
     margin: 0;
-    background: #3a6ea5;
     font-family: Tahoma;
 }
 
-/* Окно */
+/* BOOT SCREEN */
+#boot {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+#boot h1 {
+    margin-top: 140px;
+    font-size: 22px;
+}
+
+.loader {
+    width: 300px;
+    height: 12px;
+    border: 1px solid #555;
+    margin: 30px auto;
+}
+
+.bar {
+    width: 40px;
+    height: 100%;
+    background: #3a6ea5;
+    position: relative;
+    animation: move 1.2s infinite linear;
+}
+
+@keyframes move {
+    from { left: 0; }
+    to { left: 260px; }
+}
+
+/* SYSTEM */
+#system {
+    display: none;
+    background: #3a6ea5;
+    height: 100vh;
+}
+
+/* Window */
 .window {
     width: 420px;
     background: #ece9d8;
@@ -31,121 +72,38 @@ body {
 .content {
     padding: 6px;
 }
-
-/* Проводник */
-.item {
-    padding: 4px;
-    cursor: pointer;
-}
-
-.item:hover {
-    background: #316ac5;
-    color: white;
-}
-
-.path {
-    background: white;
-    border: 1px solid #999;
-    padding: 4px;
-    margin-bottom: 6px;
-    font-size: 12px;
-}
-
-/* Панель задач */
-.taskbar {
-    position: fixed;
-    bottom: 0;
-    height: 35px;
-    width: 100%;
-    background: #245edb;
-}
-
-.start {
-    width: 90px;
-    height: 30px;
-    margin: 2px;
-    background: #3cb371;
-    color: white;
-    font-weight: bold;
-    border: 1px solid #000;
-}
 </style>
 
 <script>
-var fs = {
-    "C:": {
-        "Windows": {
-            "system.txt": "System Windows XP\nVersion 5.1"
-        },
-        "Users": {
-            "admin.txt": "Admin user"
-        },
-        "Program Files": {
-            "app.txt": "Fake EXE program"
-        }
-    }
-};
-
-var current = ["C:"];
-
-function render() {
-    var out = document.getElementById("files");
-    var path = document.getElementById("path");
-    out.innerHTML = "";
-    path.innerHTML = current.join("\\");
-
-    var ref = fs;
-    for (var i = 0; i < current.length; i++) {
-        ref = ref[current[i]];
-    }
-
-    if (current.length > 1) {
-        out.innerHTML += "<div class='item' onclick='back()'>⬅ Назад</div>";
-    }
-
-    for (var k in ref) {
-        if (typeof ref[k] === "object") {
-            out.innerHTML += "<div class='item' onclick=\"openFolder('" + k + "')\">📁 " + k + "</div>";
-        } else {
-            out.innerHTML += "<div class='item' onclick=\"openFile('" + k + "')\">📄 " + k + "</div>";
-        }
-    }
-}
-
-function openFolder(name) {
-    current.push(name);
-    render();
-}
-
-function back() {
-    current.pop();
-    render();
-}
-
-function openFile(name) {
-    var ref = fs;
-    for (var i = 0; i < current.length; i++) {
-        ref = ref[current[i]];
-    }
-    alert(ref[name]);
-}
-
-window.onload = render;
+setTimeout(function(){
+    document.getElementById("boot").style.display = "none";
+    document.getElementById("system").style.display = "block";
+}, 4000);
 </script>
 </head>
 
 <body>
 
-<div class="window">
-    <div class="titlebar">Проводник — Диск C:</div>
-    <div class="content">
-        <div id="path" class="path"></div>
-        <div id="files"></div>
+<!-- BOOT -->
+<div id="boot">
+    <h1>Starting Windows XP</h1>
+    <div class="loader">
+        <div class="bar"></div>
+    </div>
+    <div style="margin-top:80px;font-size:12px;">
+        Microsoft Corporation
     </div>
 </div>
 
-<div class="taskbar">
-    <button class="start">Пуск</button>
+<!-- SYSTEM -->
+<div id="system">
+    <div class="window">
+        <div class="titlebar">Мой компьютер</div>
+        <div class="content">
+            Диск C:<br>
+            Диск D:
+        </div>
+    </div>
 </div>
 
 </body>
